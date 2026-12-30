@@ -6,41 +6,50 @@
 <title>Karatun Alƙur'ani</title>
 <style>
 body{font-family:sans-serif;background:#0b3d2e;color:#fff;text-align:center;padding:20px}
-select,audio{width:100%;max-width:400px;margin:10px 0;padding:8px}
+select,audio{width:100%;max-width:400px;margin:10px 0;padding:8px;box-sizing:border-box}
+#ayat{font-size:28px;line-height:2.2;margin-top:20px}
 </style>
 </head>
 <body>
 <h1>Karatun Alƙur'ani</h1>
 <p>Zaɓi sura ka saurara</p>
-  <select id="qari">
+<select id="qari">
 <option value="https://server8.mp3quran.net/afs/">Mishary Alafasy</option>
 <option value="https://server11.mp3quran.net/sds/">Abdurrahman As-Sudais</option>
 <option value="https://server7.mp3quran.net/shur/">Saud Ash-Shuraim</option>
 <option value="https://server12.mp3quran.net/maher/">Maher Al-Muaiqly</option>
 <option value="https://server7.mp3quran.net/basit/">Abdulbasit</option>
 <option value="https://server13.mp3quran.net/husr/">Al-Husary</option>
-  </select>
+</select>
 <select id="sura"></select>
 <audio id="player" controls></audio>
-  <div id="ayat" dir="rtl" lang="ar" style="font-size:28px;line-height:2.2;margin-top:20px"></div>
+<div id="ayat" dir="rtl" lang="ar"></div>
 <script>
-const names = `Al-Fatiha,Al-Baqarah,Aal-Imran,An-Nisa,Al-Ma'idah,Al-An'am,Al-A'raf,Al-Anfal,At-Tawbah,Yunus,Hud,Yusuf,Ar-Ra'd,Ibrahim,Al-Hijr,An-Nahl,Al-Isra,Al-Kahf,Maryam,Ta-Ha,Al-Anbiya,Al-Hajj,Al-Mu'minun,An-Nur,Al-Furqan,Ash-Shu'ara,An-Naml,Al-Qasas,Al-Ankabut,Ar-Rum,Luqman,As-Sajdah,Al-Ahzab,Saba,Fatir,Ya-Sin,As-Saffat,Sad,Az-Zumar,Ghafir,Fussilat,Ash-Shura,Az-Zukhruf,Ad-Dukhan,Al-Jathiyah,Al-Ahqaf,Muhammad,Al-Fath,Al-Hujurat,Qaf,Adh-Dhariyat,At-Tur,An-Najm,Al-Qamar,Ar-Rahman,Al-Waqi'ah,Al-Hadid,Al-Mujadila,Al-Hashr,Al-Mumtahanah,As-Saff,Al-Jumu'ah,Al-Munafiqun,At-Taghabun,At-Talaq,At-Tahrim,Al-Mulk,Al-Qalam,Al-Haqqah,Al-Ma'arij,Nuh,Al-Jinn,Al-Muzzammil,Al-Muddaththir,Al-Qiyamah,Al-Insan,Al-Mursalat,An-Naba,An-Nazi'at,Abasa,At-Takwir,Al-Infitar,Al-Mutaffifin,Al-Inshiqaq,Al-Buruj,At-Tariq,Al-A'la,Al-Ghashiyah,Al-Fajr,Al-Balad,Ash-Shams,Al-Layl,Ad-Duha,Ash-Sharh,At-Tin,Al-Alaq,Al-Qadr,Al-Bayyinah,Az-Zalzalah,Al-Adiyat,Al-Qari'ah,At-Takathur,Al-Asr,Al-Humazah,Al-Fil,Quraysh,Al-Ma'un,Al-Kawthar,Al-Kafirun,An-Nasr,Al-Masad,Al-Ikhlas,Al-Falaq,An-Nas`.split(',');
+const qari=document.getElementById('qari');
+const sura=document.getElementById('sura');
+const player=document.getElementById('player');
+const ayat=document.getElementById('ayat');
 
-names.forEach((n,i)=>sura.add(new Option((i+1)+'. '+n, i)));
+const names="Al-Fatiha,Al-Baqarah,Aal-Imran,An-Nisa,Al-Ma'idah,Al-An'am,Al-A'raf,Al-Anfal,At-Tawbah,Yunus,Hud,Yusuf,Ar-Ra'd,Ibrahim,Al-Hijr,An-Nahl,Al-Isra,Al-Kahf,Maryam,Ta-Ha,Al-Anbiya,Al-Hajj,Al-Mu'minun,An-Nur,Al-Furqan,Ash-Shu'ara,An-Naml,Al-Qasas,Al-Ankabut,Ar-Rum,Luqman,As-Sajdah,Al-Ahzab,Saba,Fatir,Ya-Sin,As-Saffat,Sad,Az-Zumar,Ghafir,Fussilat,Ash-Shura,Az-Zukhruf,Ad-Dukhan,Al-Jathiyah,Al-Ahqaf,Muhammad,Al-Fath,Al-Hujurat,Qaf,Adh-Dhariyat,At-Tur,An-Najm,Al-Qamar,Ar-Rahman,Al-Waqi'ah,Al-Hadid,Al-Mujadila,Al-Hashr,Al-Mumtahanah,As-Saff,Al-Jumu'ah,Al-Munafiqun,At-Taghabun,At-Talaq,At-Tahrim,Al-Mulk,Al-Qalam,Al-Haqqah,Al-Ma'arij,Nuh,Al-Jinn,Al-Muzzammil,Al-Muddaththir,Al-Qiyamah,Al-Insan,Al-Mursalat,An-Naba,An-Nazi'at,Abasa,At-Takwir,Al-Infitar,Al-Mutaffifin,Al-Inshiqaq,Al-Buruj,At-Tariq,Al-A'la,Al-Ghashiyah,Al-Fajr,Al-Balad,Ash-Shams,Al-Layl,Ad-Duha,Ash-Sharh,At-Tin,Al-Alaq,Al-Qadr,Al-Bayyinah,Az-Zalzalah,Al-Adiyat,Al-Qari'ah,At-Takathur,Al-Asr,Al-Humazah,Al-Fil,Quraysh,Al-Ma'un,Al-Kawthar,Al-Kafirun,An-Nasr,Al-Masad,Al-Ikhlas,Al-Falaq,An-Nas".split(",");
+
+names.forEach((n,i)=>sura.add(new Option((i+1)+". "+n,i)));
 
 function load(){
-    player.src=qari.value+String(+sura.value+1).padStart(3,'0')+'.mp3';
-    const s=+sura.value+1;
-  ayat.textContent='...';
-  fetch('https://api.alquran.cloud/v1/surah/'+s+'/quran-uthmani')
+  const s=sura.selectedIndex+1;
+  player.src=qari.value+String(s).padStart(3,"0")+".mp3";
+  ayat.textContent="...";
+  fetch("https://api.alquran.cloud/v1/surah/"+s+"/quran-uthmani")
     .then(r=>r.json())
     .then(d=>{
-      if(s===+sura.value+1) ayat.textContent=d.data.ayahs.map(a=>a.text+' ﴿'+a.numberInSurah.toLocaleString('ar-EG')+'﴾').join(' ');
+      if(s===sura.selectedIndex+1) ayat.textContent=d.data.ayahs.map(a=>a.text+" ﴿"+a.numberInSurah.toLocaleString("ar-EG")+"﴾").join(" ");
     })
-    .catch(()=>ayat.textContent='تعذر تحميل الآيات');
-sura.onchange=()=>{load(), qari.onchange=sura.onchange;player.play()};
+    .catch(()=>ayat.textContent="تعذر تحميل الآيات");
+}
+function play(){load();player.play()}
+sura.onchange=play;
+qari.onchange=play;
 player.onended=()=>{
-  if(sura.selectedIndex<113){sura.selectedIndex++;load();player.play()}
+  if(sura.selectedIndex<113){sura.selectedIndex++;play()}
 };
 load();
 </script>
