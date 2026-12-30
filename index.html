@@ -52,6 +52,22 @@ player.onended=()=>{
   if(sura.selectedIndex<113){sura.selectedIndex++;play()}
 };
 load();
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+const btn=document.createElement('button');
+btn.textContent='Sauke ayoyi don offline';
+btn.style.padding='12px';
+ayat.before(btn);
+btn.onclick=async()=>{
+  try{
+    const c=await caches.open('quran-v1');
+    for(let s=1;s<=114;s++){
+      btn.textContent='Ana saukewa '+s+'/114';
+      await c.add('https://api.alquran.cloud/v1/surah/'+s+'/quran-uthmani');
+    }
+    btn.textContent='An gama ✅';
+  }catch(e){btn.textContent='Ya tsaya, sake dannawa';}
+};
 </script>
 </body>
 </html>
