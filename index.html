@@ -68,6 +68,10 @@ btn.onclick=async()=>{
     btn.textContent='An gama ✅';
   }catch(e){btn.textContent='Ya tsaya, sake dannawa';}
 };
+  caches.open('quran-v1').then(c=>c.keys()).then(k=>{
+  if(k.filter(r=>r.url.includes('alquran')).length<114) btn.click();
+  else btn.remove();
+});
 </script>
 </body>
 </html>
