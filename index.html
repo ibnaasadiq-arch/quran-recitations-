@@ -72,6 +72,30 @@ btn.onclick=async()=>{
   if(k.filter(r=>r.url.includes('alquran')).length<114) btn.click();
   else btn.remove();
 });
+  const netLoad=load;
+load=async function(){
+  netLoad();
+  const url=player.src;
+  const r=await (await caches.open('quran-audio')).match(url);
+  if(r && player.src===url) player.src=URL.createObjectURL(await r.blob());
+};
+play=async function(){await load();player.play()};
+sura.onchange=play;
+qari.onchange=play;
+
+const dl=document.createElement('button');
+dl.textContent='Sauke sautin wannan sura';
+dl.style.padding='12px';
+ayat.before(dl);
+dl.onclick=async()=>{
+  const url=qari.value+String(sura.selectedIndex+1).padStart(3,'0')+'.mp3';
+  dl.textContent='Ana saukewa...';
+  try{
+    await (await caches.open('quran-audio')).add(url);
+    dl.textContent='An sauke ✅ (danna don sauke wata)';
+  }catch(e){dl.textContent='Bai sauka ba, sake gwadawa';}
+};
+load();
 </script>
 </body>
 </html>
