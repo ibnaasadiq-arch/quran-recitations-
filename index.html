@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karatun Alƙur'ani</title>
+<style>
+body{font-family:sans-serif;background:#0b3d2e;color:#fff;text-align:center;padding:20px}
+select,audio{width:100%;max-width:400px;margin:10px 0;padding:8px}
+</style>
+</head>
+<body>
+<h1>Karatun Alƙur'ani</h1>
+<p>Zaɓi sura ka saurara</p>
+<select onchange="player.src='https://server8.mp3quran.net/afs/'+this.value+'.mp3';player.play()">
+<option value="001">1. Al-Fatiha</option>
+<option value="036">36. Ya-Sin</option>
+<option value="067">67. Al-Mulk</option>
+<option value="112">112. Al-Ikhlas</option>
+<option value="113">113. Al-Falaq</option>
+<option value="114">114. An-Nas</option>
+</select>
+<audio id="player" controls src="https://server8.mp3quran.net/afs/001.mp3"></audio>
+</body>
+</html>
