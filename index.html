@@ -12,6 +12,14 @@ select,audio{width:100%;max-width:400px;margin:10px 0;padding:8px}
 <body>
 <h1>Karatun Alƙur'ani</h1>
 <p>Zaɓi sura ka saurara</p>
+  <select id="qari">
+<option value="https://server8.mp3quran.net/afs/">Mishary Alafasy</option>
+<option value="https://server11.mp3quran.net/sds/">Abdurrahman As-Sudais</option>
+<option value="https://server7.mp3quran.net/shur/">Saud Ash-Shuraim</option>
+<option value="https://server12.mp3quran.net/maher/">Maher Al-Muaiqly</option>
+<option value="https://server7.mp3quran.net/basit/">Abdulbasit</option>
+<option value="https://server13.mp3quran.net/husr/">Al-Husary</option>
+  </select>
 <select id="sura"></select>
 <audio id="player" controls></audio>
 <script>
@@ -20,9 +28,8 @@ const names = `Al-Fatiha,Al-Baqarah,Aal-Imran,An-Nisa,Al-Ma'idah,Al-An'am,Al-A'r
 names.forEach((n,i)=>sura.add(new Option((i+1)+'. '+n, i)));
 
 function load(){
-  player.src='https://server8.mp3quran.net/afs/'+String(+sura.value+1).padStart(3,'0')+'.mp3';
-}
-sura.onchange=()=>{load();player.play()};
+    player.src=qari.value+String(+sura.value+1).padStart(3,'0')+'.mp3';
+sura.onchange=()=>{load(), qari.onchange=sura.onchange;player.play()};
 player.onended=()=>{
   if(sura.selectedIndex<113){sura.selectedIndex++;load();player.play()}
 };
